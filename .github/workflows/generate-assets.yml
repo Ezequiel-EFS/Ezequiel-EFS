@@ -1,0 +1,55 @@
+# Copiar para .github/workflows/generate-assets.yml no repositorio do perfil.
+name: Generate profile assets
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dependencias
+        run: pip install fonttools numpy
+
+      # Ficha, mapa de linguagens, escada, selo e laboratorio de estatistica (dados reais da API do GitHub)
+      - name: Cards e graficos
+        run: python scripts/gen_dynamic.py dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+          GITHUB_USER: ${{ github.repository_owner }}
+
+      # Cobrinha: coral sobre a paleta ciano (escuro) e coral sobre azul-claro (claro)
+      - name: Cobrinha
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake-dark.svg?color_snake=#ff7b72&color_dots=#161b22,#0e3a4a,#0f6e86,#17a8c9,#4be3ff
+            dist/github-snake.svg?color_snake=#e5484d&color_dots=#ebedf0,#cdeffa,#8fdcf2,#3bbbdc,#0891b2
+
+      - name: Cobrinha mais lenta
+        run: |
+          python scripts/slow_snake.py dist/github-snake-dark.svg 2.5
+          python scripts/slow_snake.py dist/github-snake.svg 2.5
+
+      - name: Publicar na branch output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
