@@ -86,6 +86,26 @@
 <img src="assets/divider.svg" alt="" width="100%"/>
 </div>
 
+<h2 align="center"><img src="assets/h-weather.svg" alt="Observatório do Clima" width="100%"/></h2>
+
+<p align="center">
+  <img src="assets/wmap.svg" alt="Mapa animado de previsão do tempo: temperatura e chuva avançando a cada três horas" width="100%"/>
+</p>
+
+<p align="center">
+  <img src="assets/wanom.svg" alt="Radar de anomalias: detector varrendo uma série e marcando pontos fora do padrão" width="49%"/>
+  <img src="assets/wsurf.svg" alt="Superfície 3D de probabilidade de chuva girando" width="49%"/>
+</p>
+
+<p align="center">
+  <img src="assets/wsat.svg" alt="Detecção em satélite: K-Means classificando pixels em água, nuvem, vegetação e solo" width="49%"/>
+  <img src="assets/wcone.svg" alt="Trilha de tempestade com cone de incerteza calculado por simulação de Monte Carlo" width="49%"/>
+</p>
+
+<div align="center">
+<img src="assets/divider.svg" alt="" width="100%"/>
+</div>
+
 <h2 align="center"><img src="assets/h-dossie.svg" alt="Ficha do Cientista e Mapa de Linguagens" width="100%"/></h2>
 
 <p align="center">

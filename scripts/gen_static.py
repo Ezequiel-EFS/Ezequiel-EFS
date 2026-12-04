@@ -257,6 +257,7 @@ if __name__ == "__main__":
     header("h-modelcard.svg", "Model Card", "hmc")
     header("h-arena.svg", "Arena dos Modelos", "har")
     header("h-arsenal.svg", "Caixa de Ferramentas", "hars")
+    header("h-weather.svg", "Observatório do Clima", "hwe")
     header("h-math.svg", "Matemática em Movimento", "hma")
     header("h-quotes.svg", "Máximas de Dados", "hqt")
     header("h-dossie.svg", "Ficha do Cientista e Mapa de Linguagens", "hdo")

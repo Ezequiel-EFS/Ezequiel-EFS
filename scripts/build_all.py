@@ -7,5 +7,5 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-for s in ("gen_static.py", "gen_math.py", "gen_readme.py"):
+for s in ("gen_static.py", "gen_math.py", "gen_weather.py", "gen_readme.py"):
     subprocess.run([sys.executable, str(HERE / s)], check=True)
