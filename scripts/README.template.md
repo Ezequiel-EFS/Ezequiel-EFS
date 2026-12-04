@@ -53,26 +53,11 @@
 </p>
 
 <details>
-<summary><b>Tabela interativa: o placar completo da Arena dos Modelos</b> (clique para abrir)</summary>
+<summary><b>Placar completo da Arena dos Modelos</b></summary>
 
 <br/>
 
 ARENA_TABLE
-
-</details>
-
-<details>
-<summary><b>Tabela interativa: como ler cada métrica</b> (clique para abrir)</summary>
-
-<br/>
-
-| Métrica | O que mede | Quando desconfiar |
-|---|---|---|
-| RMSE | Erro típico da previsão, na mesma unidade da série. Penaliza erros grandes. | Quando poucos pontos extremos dominam o valor. |
-| MAPE | Erro médio em porcentagem do valor real. | Quando a série chega perto de zero. |
-| R² | Parcela da variação dos dados que o modelo explica. | Quando é calculado só no treino. |
-| Inércia (K-Means) | Soma das distâncias dos pontos até o centróide do seu grupo. | Sempre cai com mais grupos, então não basta para escolher k. |
-| Autocorrelação | Quanto o valor de hoje se parece com o de alguns dias atrás. | Quando a série tem tendência forte e não foi diferenciada. |
 
 </details>
 

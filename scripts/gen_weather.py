@@ -99,9 +99,8 @@ def forecast_map():
     # legenda
     inner.append('<defs><linearGradient id="lgmap" x1="0" x2="1">' + "".join(f'<stop offset="{o}" stop-color="{hexc(c)}"/>' for o, c in STOPS) + '</linearGradient></defs>')
     inner.append(f'<rect x="{bx}" y="{by + bh + 14}" width="170" height="8" rx="4" fill="url(#lgmap)"/>')
-    inner.append(MONO.path("frio", 9, bx, by + bh + 36, DIM) + MONO.path("quente", 9, bx + 170, by + bh + 36, DIM, "end") +
-                 MONO.path("branco = chuva prevista", 9, bx + 200, by + bh + 22, DIM, track=.3))
-    panel(W, H, "MAPA DE PREVISÃO DO TEMPO", "campo de temperatura e chuva avançando a cada 3 horas", inner, "wmap", "Mapa animado de previsão: campo de temperatura com frente quente, frente fria e chuva", OUT)
+    inner.append(MONO.path("frio", 9, bx, by + bh + 36, DIM) + MONO.path("quente", 9, bx + 170, by + bh + 36, DIM, "end"))
+    panel(W, H, "MAPA DE PREVISÃO DO TEMPO", "PREVISÃO NUMÉRICA · CAMPO ESPAÇO-TEMPORAL", inner, "wmap", "Mapa animado de previsão: campo de temperatura com frente quente, frente fria e chuva", OUT)
 
 
 # ---------------------------------------------------------------- 2. radar de anomalias
@@ -151,10 +150,7 @@ def anomaly():
             ks = [0, a, b, 1] if k < nf else [0, a, 1]
             vs = [0, 1, 0, 0] if k < nf else [0, 1, 1]
             inner.append(f'<g opacity="0"><animate attributeName="opacity" values="{";".join(map(str, vs))}" keyTimes="{";".join(f"{x:.4f}" for x in ks)}" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/>{g}</g>')
-    inner.append(MONO.path("regra: fora de 3 desvios", 9.5, 318, 190, DIM, track=.2, max_w=116))
-    inner.append(MONO.path("da janela móvel de 14", 9.5, 318, 206, DIM, track=.2, max_w=116))
-    inner.append(MONO.path("faixa roxa = normal", 9.5, 318, 232, VI, track=.2, max_w=116))
-    panel(W, H, "RADAR DE ANOMALIAS", "o detector varre a série e marca o que foge do padrão", inner, "wanom", f"Detector de anomalias com janela móvel: {nf} pontos fora de três desvios", OUT)
+    panel(W, H, "RADAR DE ANOMALIAS", "DETECÇÃO DE ANOMALIAS", inner, "wanom", f"Detector de anomalias com janela móvel: {nf} pontos fora de três desvios", OUT)
 
 
 # ---------------------------------------------------------------- 3. superficie de probabilidade 3D
@@ -196,11 +192,7 @@ def surface3d():
         inner.append(f'<g opacity="0"><animate attributeName="opacity" values="{";".join(map(str, vs))}" keyTimes="{";".join(f"{k:.4f}" for k in ks)}" dur="{T * 0.5}s" repeatCount="indefinite" calcMode="discrete"/>{frames[f]}</g>')
     inner.append(MONO.path("PROBABILIDADE DE CHUVA", 10, 318, 108, MUT, track=1.0, max_w=120))
     inner.append(ORB9.path(f"{int(zmax * 100)}%", 34, 318, 152, CO))
-    inner.append(MONO.path("pico da superfície", 9.5, 318, 172, DIM, track=.3, max_w=116))
-    inner.append(MONO.path("três massas de ar", 9.5, 318, 214, DIM, track=.2, max_w=116))
-    inner.append(MONO.path("somadas num mapa", 9.5, 318, 230, DIM, track=.2, max_w=116))
-    inner.append(MONO.path("que gira para ser lido", 9.5, 318, 246, DIM, track=.2, max_w=116))
-    panel(W, H, "SUPERFÍCIE DE PROBABILIDADE", "mapa de risco em 3D girando sobre a região", inner, "wsurf", f"Superfície 3D de probabilidade de chuva girando, pico de {int(zmax * 100)}%", OUT)
+    panel(W, H, "SUPERFÍCIE DE PROBABILIDADE", "MODELAGEM PROBABILÍSTICA · 3D", inner, "wsurf", f"Superfície 3D de probabilidade de chuva girando, pico de {int(zmax * 100)}%", OUT)
 
 
 # ---------------------------------------------------------------- 4. classificacao de imagem de satelite
@@ -251,8 +243,7 @@ def satellite():
     acc = float(np.mean([cmap[cl[r, c]] == label[r, c] for r in range(gy) for c in range(gx)])) * 100
     inner.append(MONO.path("acerto do K-Means:", 9.5, 318, 240, DIM, track=.2, max_w=116))
     inner.append(ORB9.path(f"{acc:.0f}%".replace(".", ","), 22, 318, 266, LI))
-    inner.append(MONO.path("cinza = imagem bruta; cor = classe", 9, bx, by + bh + 20, DIM, track=.3))
-    panel(W, H, "DETECÇÃO EM SATÉLITE", "agrupamento de pixels em água, nuvem, vegetação e solo", inner, "wsat", f"Classificação de imagem de satélite por K-Means, acerto de {acc:.0f}%", OUT)
+    panel(W, H, "DETECÇÃO EM SATÉLITE", "VISÃO COMPUTACIONAL · K-MEANS", inner, "wsat", f"Classificação de imagem de satélite por K-Means, acerto de {acc:.0f}%", OUT)
     return acc
 
 
@@ -316,9 +307,7 @@ def cone():
         a_, b_ = [0.0, tt][1], (0.06 + 0.54 * (k + 1) / steps) if k < steps else .95
         ks, vs = ([0, b_, 1], [1, 0, 0]) if k == 0 else ([0, tt, b_, 1], [0, 1, 0, 0]) if k < steps else ([0, tt, .95, 1], [0, 1, 1, 0])
         inner.append(f'<g opacity="0"><animate attributeName="opacity" values="{";".join(map(str, vs))}" keyTimes="{";".join(f"{x:.4f}" for x in ks)}" dur="{T}s" repeatCount="indefinite" calcMode="discrete"/>{g}</g>')
-    inner.append(MONO.path("40 simulações de trajetória", 9.5, 318, 240, DIM, track=.2, max_w=120))
-    inner.append(MONO.path("cone = 1,64 desvio-padrão", 9.5, 318, 256, DIM, track=.2, max_w=120))
-    panel(W, H, "TRILHA E CONE DE INCERTEZA", "simulação de Monte Carlo da trajetória de uma tempestade", inner, "wcone", "Trajetória de uma tempestade com cone de incerteza calculado por 40 simulações", OUT)
+    panel(W, H, "TRILHA E CONE DE INCERTEZA", "SIMULAÇÃO DE MONTE CARLO", inner, "wcone", "Trajetória de uma tempestade com cone de incerteza calculado por 40 simulações", OUT)
 
 
 def main():

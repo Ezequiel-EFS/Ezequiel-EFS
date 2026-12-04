@@ -93,8 +93,7 @@ def gradient3d():
     ws = [(losses[k] - losses[-1]) / (lmax - losses[-1]) * 110 for k in range(len(checks))]
     inner.append(f'<rect x="312" y="206" width="110" height="8" rx="4" fill="{CO}">' + seq_anim("width", [f"{max(w_, 2):.1f}" for w_ in ws], T, times[0], times[-1]).replace('values="', 'values="', 1) + '</rect>')
     inner.append(MONO.path("w ← w − 0,22 · ∇L", 9.5, 312, 238, DIM, track=.4).replace("∇", "").replace("←", "")) if False else None
-    inner.append(MONO.path("passo = 0,22 · gradiente", 9.5, 312, 238, DIM, track=.3, max_w=120))
-    panel(W, H, "DESCIDA DO GRADIENTE", "a bola desce a superfície de perda até o mínimo", inner, "gradient", f"Descida do gradiente em superfície 3D: perda de {losses[0]:.2f} para {losses[-1]:.2f} em {checks[-1]} passos", OUT)
+    panel(W, H, "DESCIDA DO GRADIENTE", "OTIMIZAÇÃO · SUPERFÍCIE 3D", inner, "gradient", f"Descida do gradiente em superfície 3D: perda de {losses[0]:.2f} para {losses[-1]:.2f} em {checks[-1]} passos", OUT)
 
 
 # ------------------------------------------------------------------ 2. regressao linear por gradiente
@@ -137,8 +136,7 @@ def regression():
              MONO.path(f"y = {w_:.2f}x + {b_:.2f}".replace(".", ","), 11, 304, 214, AM, track=.4, max_w=130))
         inner.append(window_group(g, k, ns, T, times=times))
     inner.append(MONO.path(f"R² final = {r2:.2f}".replace(".", ","), 10.5, 304, 240, LI, track=.6))
-    inner.append(MONO.path("tracejado vermelho = resíduos", 9, 34, by + bh + 22, DIM, track=.3))
-    panel(W, H, "REGRESSÃO LINEAR", "a reta se ajusta aos pontos por gradiente", inner, "regression", f"Regressão linear ajustada por gradiente: R² final {r2:.2f}", OUT)
+    panel(W, H, "REGRESSÃO LINEAR", "MÍNIMOS QUADRADOS", inner, "regression", f"Regressão linear ajustada por gradiente: R² final {r2:.2f}", OUT)
 
 
 # ------------------------------------------------------------------ 3. K-Means
@@ -178,7 +176,7 @@ def kmeans():
         inner.append(window_group(g, k, ns, T, .08, .66))
     for k, (name, c) in enumerate(zip(["grupo A", "grupo B", "grupo C"], cols)):
         inner.append(f'<circle cx="326" cy="{216 + k * 16}" r="4" fill="{c}"/>' + MONO.path(name, 10, 336, 220 + k * 16, MUT, track=.6))
-    panel(W, H, "K-MEANS", "centróides migram até os grupos se estabilizarem", inner, "kmeans", f"K-Means em {ns} iterações: inércia de {hist[0][2]:.0f} para {hist[-1][2]:.0f}", OUT)
+    panel(W, H, "K-MEANS", "APRENDIZADO NÃO SUPERVISIONADO", inner, "kmeans", f"K-Means em {ns} iterações: inércia de {hist[0][2]:.0f} para {hist[-1][2]:.0f}", OUT)
 
 
 # ------------------------------------------------------------------ 4. teorema central do limite
@@ -199,7 +197,6 @@ def clt():
     for i, v in enumerate(ph):
         hh = 34 * v / ph.max()
         inner.append(f'<rect x="{322 + i * 5.2:.1f}" y="{98 - hh:.1f}" width="4.2" height="{hh:.1f}" fill="{VI}" fill-opacity=".85"/>')
-    inner.append(MONO.path("população (assimétrica)", 9, 322, 114, DIM, track=.3, max_w=104))
     inner.append(f'<line x1="{bx}" y1="{by + bh}" x2="{bx + bw}" y2="{by + bh}" stroke="{MUT}" stroke-opacity=".6"/>')
     for i in range(nb):
         hs = [bh * c[i] / cmax for c in counts]
@@ -215,10 +212,7 @@ def clt():
     for k, c in enumerate(checks):
         g = MONO.path("MÉDIAS COLETADAS", 10, 322, 160, MUT, track=1.0, max_w=110) + ORB9.path(str(c), 24, 322, 190, "#ffffff")
         inner.append(window_group(g, k, len(checks), T, .06, .72))
-    inner.append(MONO.path(f"média das médias = {mu:.2f}".replace(".", ","), 9.5, 322, 222, LI, track=.2, max_w=112))
-    inner.append(MONO.path("curva = normal teórica", 9.5, 322, 240, CO, track=.2, max_w=112))
-    inner.append(MONO.path(f"cada ponto = média de {n_s} sorteios", 9.5, bx, by + bh + 22, DIM, track=.3))
-    panel(W, H, "TEOREMA CENTRAL DO LIMITE", "médias de amostras convergem para uma normal", inner, "clt", f"Teorema central do limite: {N} médias de amostras de {n_s} valores de uma distribuição assimétrica formam uma curva normal", OUT)
+    panel(W, H, "TEOREMA CENTRAL DO LIMITE", "INFERÊNCIA · SIMULAÇÃO", inner, "clt", f"Teorema central do limite: {N} médias de amostras de {n_s} valores de uma distribuição assimétrica formam uma curva normal", OUT)
 
 
 def main():
