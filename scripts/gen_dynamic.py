@@ -417,7 +417,6 @@ def card_quotes():
             kt, vals = [0, s_, s_ + fade, e_ - fade, e_, 1], [0, 0, 1, 1, 0, 0]
         lines = INT6.wrap(qt, 19, 800)
         g = [INT6.path(l, 19, W_ / 2, 84 + j * 26 - (len(lines) - 1) * 13 + 10, "#e6f1ff", "middle") for j, l in enumerate(lines)]
-        g.append(MONO.path(f"frase {maxims.POOL.index(qt) + 1} de {len(maxims.POOL)}", 10, W_ - 30, h - 14, DIM, "end"))
         inner.append(f'<g opacity="0">{loop_anim("opacity", vals, kt, T)}{"".join(g)}</g>')
     write("quotes.svg", frame(W_, h, "Máximas originais sobre dados e modelos: " + " ".join(qs), "\n".join(inner), "qt", corners=False))
 
